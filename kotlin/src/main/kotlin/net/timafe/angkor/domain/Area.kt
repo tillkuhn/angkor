@@ -2,13 +2,13 @@ package net.timafe.angkor.domain
 
 // import io.hypersistence.utils.hibernate.type.basic.PostgreSQLEnumType
 // with 6.3 we can use org.hibernate.dialect.type.PostgreSQLEnumJdbcType
-import io.hypersistence.utils.hibernate.type.array.ListArrayType
 import jakarta.persistence.*
 import net.timafe.angkor.domain.enums.Area_Level
 import net.timafe.angkor.domain.interfaces.Mappable
 import org.hibernate.annotations.JdbcType
-import org.hibernate.annotations.Type
+import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.dialect.type.PostgreSQLEnumJdbcType
+import org.hibernate.type.SqlTypes
 import java.util.*
 
 /**
@@ -38,7 +38,7 @@ data class Area(
      */
     var adjectival: String? = null,
 
-    @Type(ListArrayType::class)
+    @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(
         name = "coordinates",
         columnDefinition = "double precision[]"
