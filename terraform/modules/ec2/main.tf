@@ -164,6 +164,47 @@ resource "aws_instance" "instance" {
 
 }
 
+# Optional candidate instance to test a new AMI / user-data (e.g. Amazon Linux 2023) side by side with prod.
+# No EIP and no DNS, so it's only reachable via SSH on its auto-assigned public IP.
+# Once tested, switch the main instance to the new AMI + user-data and disable the candidate again.
+data "aws_ami" "candidate" {
+  count       = var.candidate_enabled ? 1 : 0
+  most_recent = true
+  owners      = var.aws_instance_ami_owners
+  filter {
+    name   = "name"
+    values = var.candidate_ami_names
+  }
+}
+
+resource "aws_instance" "candidate" {
+  count                       = var.candidate_enabled ? 1 : 0
+  ami                         = data.aws_ami.candidate[0].id
+  instance_type               = var.aws_instance_type
+  iam_instance_profile        = var.instance_profile_name
+  vpc_security_group_ids      = [aws_security_group.instance_sg.id]
+  subnet_id                   = data.aws_subnet.app_net.id
+  key_name                    = aws_key_pair.ssh_key.key_name
+  associate_public_ip_address = true
+
+  user_data                   = var.candidate_user_data
+  user_data_replace_on_change = true
+
+  # AL2023 enforces IMDSv2, hop limit 2 is required for docker containers that rely on the instance profile
+  metadata_options {
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
+
+  root_block_device {
+    volume_size = var.ebs_root_volume_size
+    volume_type = "gp3"
+  }
+
+  tags        = merge(local.tags, var.tags, tomap({ "Name" = "${var.appid}-${lookup(var.tags, "releaseName", "default")}-candidate", "stage" = "candidate" }))
+  volume_tags = merge(local.tags, var.tags, tomap({ "Name" = "${var.appid}-volume-candidate" }))
+}
+
 # Single EIP associated with an instance
 resource "aws_eip" "instance_ip" {
   domain = "vpc"
