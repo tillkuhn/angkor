@@ -69,7 +69,9 @@ if [[ "$*" == *setup* ]] || [[ "$*" == *all* ]]; then
   # not available during INIT when run as part of user-data????
   # APPID=$(aws ec2 describe-tags --filters "Name=resource-id,Values=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)" \
   #    "Name=key,Values=appid" --output=json  | jq -r .Tags[0].Value)
-  AWS_REGION=$(curl -s http://169.254.169.254/latest/meta-data/placement/availability-zone|sed 's/[a-z]$//')
+  # IMDSv2 requires a session token (enforced on AL2023, but also works on AL2)
+  imds_token=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+  AWS_REGION=$(curl -s -H "X-aws-ec2-metadata-token: $imds_token" http://169.254.169.254/latest/meta-data/placement/availability-zone|sed 's/[a-z]$//')
   aws configure set default.region "$AWS_REGION"
   aws configure set region "$AWS_REGION"
   logit "APPID=$APPID AWS_REGION=$AWS_REGION"
