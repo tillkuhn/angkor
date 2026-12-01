@@ -1,14 +1,19 @@
-## Next Todo: 10
+## Next Todo: 11
+
+## 10 Terraform: Upgrade AWS provider to 6.x (dependabot PR #946) (M)
+
+Dependabot PR #946 bumps the hashicorp/aws requirement in `terraform/versions.tf`
+from `~> 5.13` to `~> 6.74`. Major provider upgrade that affects the live AWS setup.
+
+- Check the v6 upgrade guide for resources we use (removed/renamed arguments)
+- Run `tofu init -upgrade` and `tofu plan` locally (needs `AWS_PROFILE` and local tfvars)
+- Only merge #946 (or commit the bump) once the plan shows no unexpected replacements
 
 ## 9 Repo: Clean up stale branches and old Node (S)
 
 Remote branch feat/update-github-actions-node24 (closed PR #903): git push origin --delete feat/update-github-actions-node24
 Local branch material-17 (superseded by #942), check other old local branches (git branch).
 nvm uninstall 24.11.0 (default is now 24 -> 24.22.3).
-
-## 8 CI: Merge dependabot PR #917 (setup-node v7, setup-java v6) (S)
-
-Still open after the dependabot cleanup on 2026-11-26, not superseded by #944. Touches angular.yml, docs.yml (setup-node) and kotlin.yml (setup-java), should merge without conflicts.
 
 ## 7 CI: Renew SONAR_TOKEN before it expires (S)
 
@@ -44,3 +49,7 @@ Angular 22 pinned ChangeDetectionStrategy.Eager on 36 components (22 defaults to
 Angular migrations: ng generate @angular/core:standalone, @angular/core:inject. OnPush needs care (manual change detection, signals). Re-enable the lint rules afterwards and check all pages visually, esp. the map (mapbox worker, popups) and dialogs.
 
 ---
+
+## DONE 8 CI: Merge dependabot PR #917 (setup-node v7, setup-java v6) (S)
+
+Still open after the dependabot cleanup on 2026-11-26, not superseded by #944. Touches angular.yml, docs.yml (setup-node) and kotlin.yml (setup-java), should merge without conflicts.
