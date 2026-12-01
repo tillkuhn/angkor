@@ -17,7 +17,7 @@ for module in ../go/imagine ../go/polly ../go/healthbells ../go/remindabot; do
     cd $module
     if [ -f sonar-project.properties ]; then
         echo "Sonar props found int $module"
-        ../../tools/sonar/node_modules/.bin/sonar-scanner \
+        ../../tools/sonar/node_modules/.bin/sonar-scanner-npm \
             -Dsonar.login=$SONAR_TOKEN \
             -Dsonar.host.url=https://sonarcloud.io \
             -Dsonar.projectVersion=$RELEASE_VERSION \

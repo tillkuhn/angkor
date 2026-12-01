@@ -3,6 +3,6 @@
   "version": "0.0.3",
   "description": "Utility Project for sonaqube scanner",
   "devDependencies": {
-    "sonarqube-scanner": "^4.3.2"
+    "sonarqube-scanner": "^5.1.0"
   }
 }

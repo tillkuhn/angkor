@@ -21,7 +21,7 @@ install-sonar-scanner: ## install sonar scanner npm package in sonar subfolder
 	@echo "Installing $(shell grep sonarqube-scanner sonar/package.json)" && \
 	cd sonar/ && \
 	yarn install && \
-	./node_modules/.bin/sonar-scanner --version
+	./node_modules/.bin/sonar-scanner-npm --version
 
 .PHONY: run-sonar-scanner
 run-sonar-scanner: ## run sonarqube-scanner for all supported tools
