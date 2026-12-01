@@ -21,7 +21,7 @@ terraform {
     aws = {
       source = "hashicorp/aws"
       # Check at https://registry.terraform.io/providers/hashicorp/aws/latest
-      version = "~> 5.13"
+      version = "~> 6.74"
     }
     local = {
       source = "hashicorp/local"
