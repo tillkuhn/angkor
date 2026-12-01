@@ -129,8 +129,6 @@ dependencies {
     // TestRestTemplate dependencies for Spring Boot 4.0
     testImplementation(libs.spring.boot.restclient)
     testImplementation(libs.spring.boot.resttestclient)
-    // Mockito Inline required to mock final classes (https://stackoverflow.com/a/14292888/4292075)
-    testImplementation(libs.mockito.inline)
     testImplementation(libs.wiremock)
     testImplementation(libs.archunit.api)
     testImplementation(libs.greenmail)
@@ -148,10 +146,9 @@ tasks.test {
 tasks.withType<KotlinCompile> {
     // The strict value is required to have null-safety taken in account in Kotlin types inferred
     // from Spring API: https://docs.spring.io/spring-boot/docs/2.0.x/reference/html/boot-features-kotlin.html
-    // The param-property is needed to avoid param annotation warnings with newer Kotlin versions
-    // from Kotlin docs: https://youtrack.jetbrains.com/issue/KT-73255#how-to-act-on-the-warning
+    // (-Xannotation-default-target=param-property is the default since Kotlin 2.4, see KT-73255)
     compilerOptions {
-        freeCompilerArgs = listOf("-Xjsr305=strict","-Xannotation-default-target=param-property")
+        freeCompilerArgs = listOf("-Xjsr305=strict")
         jvmTarget.set( JvmTarget.JVM_24) // align with java.sourceCompatibility = JavaVersion.VERSION_XX
     }
 }

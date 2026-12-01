@@ -43,7 +43,10 @@ class GeoService(
      */
     @PostConstruct
     fun initBucket4j() {
-        val limit = Bandwidth.simple(requestsPerSecond, Duration.ofSeconds(1))
+        val limit = Bandwidth.builder()
+            .capacity(requestsPerSecond)
+            .refillGreedy(requestsPerSecond, Duration.ofSeconds(1))
+            .build()
         bucket = Bucket.builder().addLimit(limit).build()
     }
 

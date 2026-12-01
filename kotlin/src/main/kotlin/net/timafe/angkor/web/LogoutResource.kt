@@ -27,7 +27,9 @@ class LogoutResource(
     private val eventService: EventService
 ) {
 
-    private val registration: ClientRegistration = registrations.findByRegistrationId("cognito")
+    private val registration: ClientRegistration = requireNotNull(registrations.findByRegistrationId("cognito")) {
+        "No client registration found for 'cognito'"
+    }
     private val log: Logger = LoggerFactory.getLogger(this.javaClass)
 
     /**
