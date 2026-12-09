@@ -18,11 +18,13 @@ import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException
 import org.springframework.security.oauth2.core.OAuth2AuthorizationException
+import org.springframework.security.oauth2.core.oidc.user.OidcUser
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import java.security.Principal
+import java.time.Instant
 
 /**
  * REST controller for managing the current user's account.
@@ -65,6 +67,13 @@ class UserController(
         }
         // a token refresh replaces the authentication in the security context (incl. a fresh ID token)
         val currentToken = SecurityContextHolder.getContext().authentication as? AbstractAuthenticationToken ?: authToken
+        val idTokenExpiresAt = (currentToken.principal as? OidcUser)?.idToken?.expiresAt
+        if (idTokenExpiresAt != null && idTokenExpiresAt.isBefore(Instant.now())) {
+            log.warn("[User] ID token for ${currentToken.name} expired at $idTokenExpiresAt and was not refreshed, invalidating session")
+            request.getSession(false)?.invalidate()
+            SecurityContextHolder.clearContext()
+            return AuthenticationVM(authenticated = false, user = null, idToken = null)
+        }
         return AuthenticationVM(
             authenticated = true,
             user = getCurrentUser(currentToken),

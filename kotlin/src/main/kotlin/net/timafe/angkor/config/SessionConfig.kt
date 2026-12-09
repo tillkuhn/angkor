@@ -10,7 +10,11 @@ import org.springframework.core.convert.converter.GenericConverter.ConvertiblePa
 import org.springframework.core.convert.support.GenericConversionService
 import org.springframework.core.serializer.support.DeserializingConverter
 import org.springframework.core.serializer.support.SerializingConverter
+import org.springframework.security.oauth2.client.endpoint.OAuth2AccessTokenResponseClient
+import org.springframework.security.oauth2.client.endpoint.OAuth2RefreshTokenGrantRequest
+import org.springframework.security.oauth2.client.endpoint.RestClientRefreshTokenTokenResponseClient
 import org.springframework.security.oauth2.client.web.HttpSessionOAuth2AuthorizedClientRepository
+import org.springframework.security.oauth2.core.endpoint.OAuth2AccessTokenResponse
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizedClientRepository
 import org.springframework.session.config.SessionRepositoryCustomizer
 import org.springframework.session.jdbc.JdbcIndexedSessionRepository
@@ -30,6 +34,27 @@ class SessionConfig {
      */
     @Bean
     fun authorizedClientRepository(): OAuth2AuthorizedClientRepository = HttpSessionOAuth2AuthorizedClientRepository()
+
+    /**
+     * Cognito's token responses contain no "scope", and Spring Security only falls back to the scopes of the
+     * previous access token (which are empty as well). Without "openid", OidcAuthorizedClientRefreshedEventListener
+     * silently skips the refresh of the OidcUser, so the session keeps the original (expired) ID token
+     * that is passed on to imagine. Default to the scopes configured for the client registration instead.
+     */
+    @Bean
+    fun refreshTokenResponseClient(): OAuth2AccessTokenResponseClient<OAuth2RefreshTokenGrantRequest> {
+        val delegate = RestClientRefreshTokenTokenResponseClient()
+        return OAuth2AccessTokenResponseClient { grantRequest ->
+            val response = delegate.getTokenResponse(grantRequest)
+            if (response.accessToken.scopes.isNotEmpty()) {
+                response
+            } else {
+                OAuth2AccessTokenResponse.withResponse(response)
+                    .scopes(grantRequest.clientRegistration.scopes)
+                    .build()
+            }
+        }
+    }
 
     /**
      * Use the plain session ID as cookie value. Spring Session base64-decodes cookie values by default, so legacy
