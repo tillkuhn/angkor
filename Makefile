@@ -113,15 +113,10 @@ ui-test: ## Runs chromeHeadless tests in ./angular
 ui-run: ## Run angular with ng serve and opens WebUI in browser (alias: serve,open,angular)
 	@$(MAKE) -C angular run
 
-ui-mocks: ## Run json-server on foreground to mock API services for UI (alias: mock)
-	@#cd angular; ./mock.sh  # add  --delay 3000 to delay responses in ms
-	json-server  --port 8080 --watch --routes angular/json-server/routes.json angular/json-server/db.json
-
 # frontend aliases
 serve: ui-run
 open: ui-run
 ui: ui-run
-mock: ui-mocks
 
 #################################
 # docs tasks using antora

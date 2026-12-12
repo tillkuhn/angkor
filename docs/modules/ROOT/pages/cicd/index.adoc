@@ -101,7 +101,6 @@ $ make
   ui-build-prod        Run ng build --prod in ./ui
   ui-run               Run UI with ng serve and opens UI in browser (alias: serve,open)
   ui-deploy            Deploys UI with subsequent pull and restart of server on EC2
-  ui-mocks             Run json-server on foreground to mock API services for UI (alias: mock)
 
   infra-init           Runs terraform init on working directory ./infra
   infra-plan           Runs terraform plan with implicit init and fmt (alias: plan)

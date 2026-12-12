@@ -9,25 +9,10 @@ from `~> 5.13` to `~> 6.74`. Major provider upgrade that affects the live AWS se
 - Run `tofu init -upgrade` and `tofu plan` locally (needs `AWS_PROFILE` and local tfvars)
 - Only merge #946 (or commit the bump) once the plan shows no unexpected replacements
 
-## 9 Repo: Clean up stale branches and old Node (S)
-
-Remote branch feat/update-github-actions-node24 (closed PR #903): git push origin --delete feat/update-github-actions-node24
-Local branch material-17 (superseded by #942), check other old local branches (git branch).
-nvm uninstall 24.11.0 (default is now 24 -> 24.22.3).
-
 ## 7 CI: Renew SONAR_TOKEN before it expires (S)
 
 New personal SonarCloud token created 2026-11-26 (SonarCloud deletes expired tokens, CI then fails with 'Failed to query JRE metadata'). Set a reminder before expiry, or switch to a Scoped Organization Token if the SonarCloud plan supports it.
 Renewal procedure: terraform/modules/secrets_read/README.md (Phase staging /provided -> targeted tofu apply -> synced to GitHub).
-
-## 6 Docs: Fix broken xref to geodata.adoc (S)
-
-Antora build error: docs/modules/ROOT/pages/model/index.adoc links to geodata.adoc#_geographical_hierarchy (target of xref not found). Page still builds.
-
-## 5 Angular UI: Update or remove json-server mock (S)
-
-angular/json-server db.json is outdated compared to the real API (places search etc. differ). yarn mock now runs json-server@0.17.4 via npx (v1 dropped --routes/--middlewares).
-Alternative for local UI testing: real backend with 'APP_NOAUTH_USER_ID=<app_user id> make run-noauth' in kotlin/ (see kotlin/AGENTS.md). Decide: refresh mock data or remove mock + mock.sh.
 
 ## 4 Angular UI: Replace unmaintained ngx-logger (S)
 
@@ -49,6 +34,21 @@ Angular 22 pinned ChangeDetectionStrategy.Eager on 36 components (22 defaults to
 Angular migrations: ng generate @angular/core:standalone, @angular/core:inject. OnPush needs care (manual change detection, signals). Re-enable the lint rules afterwards and check all pages visually, esp. the map (mapbox worker, popups) and dialogs.
 
 ---
+
+## DONE 5 Angular UI: Update or remove json-server mock (S)
+
+angular/json-server db.json is outdated compared to the real API (places search etc. differ). yarn mock now runs json-server@0.17.4 via npx (v1 dropped --routes/--middlewares).
+Alternative for local UI testing: real backend with 'APP_NOAUTH_USER_ID=<app_user id> make run-noauth' in kotlin/ (see kotlin/AGENTS.md). Decide: refresh mock data or remove mock + mock.sh.
+
+## DONE 6 Docs: Fix broken xref to geodata.adoc (S)
+
+Antora build error: docs/modules/ROOT/pages/model/index.adoc links to geodata.adoc#_geographical_hierarchy (target of xref not found). Page still builds.
+
+## DONE 9 Repo: Clean up stale branches and old Node (S)
+
+Remote branch feat/update-github-actions-node24 (closed PR #903): git push origin --delete feat/update-github-actions-node24
+Local branch material-17 (superseded by #942), check other old local branches (git branch).
+nvm uninstall 24.11.0 (default is now 24 -> 24.22.3).
 
 ## DONE 8 CI: Merge dependabot PR #917 (setup-node v7, setup-java v6) (S)
 

@@ -124,7 +124,6 @@ Available Commands:
   ui-build-prod        Run ng build --prod in ./ui
   ui-test              Runs chromeHeadless tests in ./angular
   ui-run               Run angular with ng serve and opens WebUI in browser (alias: serve,open,angular)
-  ui-mocks             Run json-server on foreground to mock API services for UI (alias: mock)
 
   tf-init              Runs terraform init on working directory ./terraform, switch to
   tf-plan              Runs terraform plan with implicit init and fmt (alias: plan)

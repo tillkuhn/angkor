@@ -50,13 +50,6 @@ sonar: ## Run sonar-scanner locally, push results to sonarcloud.io
 	  -Dsonar.token=$(SONAR_TOKEN) -Dsonar.projectVersion=$(RELEASE_VERSION) \
     -Dsonar.host.url=https://sonarcloud.io -Dsonar.organization=tillkuhn
 
-.PHONY: mock
-mock: ## Run 'yarn mock' which launches json-server to mock api on port 8080
-	yarn mock
-
-.PHONY: mock-delay
-mock-delay: ## Same as mock, but with artificial delay to test progress bars etc.
-	yarn mock:delay
 
 .PHONY: outdated
 outdated: ## Run 'ng update' and 'yarn outdated' to show outdated dependencies (shows only, changes nothing)

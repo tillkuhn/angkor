@@ -164,8 +164,6 @@ https://stackoverflow.com/questions/50100380/how-to-show-spinner-for-every-http-
 which improves https://grensesnittet.computas.com/loading-status-in-angular-done-right/[Loading-status in Angular done right]
 * mind https://github.com/angular/angular/issues/17572#issuecomment-486872994[ExpressionChangedAfterItHasBeenCheckedError: Expression has changed after it was checked] fix
 
-TIP: Use https://github.com/typicode/json-server#cli-usage[json-server]'s `--delay` switch to mock artificial Rest response delays for testing spinners.
-
 == Toast Service / SnackBar Notification Component
 
 https://www.npmjs.com/package/ngx-toastr[ngx-toastr] with https://blog.jscrambler.com/how-to-create-angular-toastr-notifications/[How to Create Angular Toastr Notifications] looks nice,

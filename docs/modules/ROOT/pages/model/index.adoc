@@ -122,7 +122,7 @@ All entities are located in the `api/kotlin/net/timafe/angkor/domain` package
 
 === Region
 
-See xref:geodata.adoc#_geographical_hierarchy[geographical_hierarchy]
+See xref:model/geodata.adoc#_geographical_hierarchy[geographical_hierarchy]
 
 [source,json]
 ----

@@ -62,7 +62,6 @@ Located in `src/app/domain/` with TypeScript interfaces:
 ```bash
 yarn install
 yarn start          # Development server
-yarn mock           # Mock API server (port 8080)
 ```
 
 ### Available Scripts
@@ -70,7 +69,6 @@ yarn mock           # Mock API server (port 8080)
 - `yarn test:coverage` - Run tests with coverage
 - `yarn lint` - ESLint code analysis
 - `yarn build:prod` - Production build
-- `yarn mock:delay` - Mock server with 3s delay
 
 ### Testing
 - Unit tests with Jest

@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "@comment scripts": {
     "start": "This script starts the server using 'ng serve'",
-    "mock": "This script runs json-server 0.x for mocks (v1 no longer supports --routes and --middlewares), probably outdated compared to the real API",
     "test": "This script runs the test suite(s) using jest",
     "@comment": "workaround: https://stackoverflow.com/a/58385464/4292075 (since JSON does not allow comments)"
   },
@@ -18,9 +17,7 @@
     "test:debug": "jest --detectOpenHandles",
     "test:clear": "jest --clear-cache",
     "lint": "ng lint",
-    "lint:fix": "ng lint --fix",
-    "mock": "npx -y json-server@0.17.4 --port 8080 --watch --routes json-server/routes.json json-server/db.json --middlewares json-server/middleware.js",
-    "mock:delay": "npx -y json-server@0.17.4 --delay 3000 --port 8080 --watch --routes json-server/routes.json json-server/db.json --middlewares json-server/middleware.js"
+    "lint:fix": "ng lint --fix"
   },
   "private": true,
   "//engines-comment": "Keep versions in sync with https://github.com/angular/angular/blob/master/package.json (appropriate tag)",
