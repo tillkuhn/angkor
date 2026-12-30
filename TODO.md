@@ -1,4 +1,12 @@
-## Next Todo: 11
+## Next Todo: 12
+
+## 11 Terraform: Upgrade Facebook Graph API from v21.0 to v22.0+ before 2027-01-21 (S)
+
+Facebook notice: app "TiMaFe on Air" uses Graph API v21.0, which expires on 21 January 2027.
+All calls must move to v22.0 or newer. Only used in the terraform cognito module:
+- Bump the default of `fb_provider_version` in `terraform/modules/cognito/variables.tf` (currently `v21.0`)
+- It drives api_version and the attributes/authorize/token URLs of the Cognito Facebook IdP in `terraform/modules/cognito/main.tf`
+- Pick the latest supported version (https://developers.facebook.com/docs/graph-api/changelog), `tofu apply`, test Facebook login
 
 ## 10 Terraform: Upgrade AWS provider to 6.x (dependabot PR #946) (M)
 
