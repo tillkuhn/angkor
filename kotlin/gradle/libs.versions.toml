@@ -24,7 +24,7 @@ archunit = "1.5.1"
 bucket4j = "8.23.0"
 cloudevents = "5.1.0" # https://jdriven.com/blog/2024/07/CloudEvents-in-practice
 commons-lang = "3.22.0"
-flyway = "13.13.0"
+flyway = "13.15.0"
 greenmail = "2.1.16"
 hypersistence = "3.16.0"
 # jackson: avoid "2.16.1" with spring 3.2.2 (issues with .sonMappingException at JacksonModule.scala:61)
