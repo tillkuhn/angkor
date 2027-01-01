@@ -14,7 +14,7 @@ require (
 	github.com/stretchr/testify v1.12.1
 	github.com/tillkuhn/angkor/go/topkapi v0.0.0-20251127083740-9020aa36110e
 	github.com/tillkuhn/rubin v0.13.0
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 )
 
 require (
