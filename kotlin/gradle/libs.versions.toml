@@ -26,7 +26,7 @@ cloudevents = "5.1.0" # https://jdriven.com/blog/2024/07/CloudEvents-in-practice
 commons-lang = "3.22.0"
 flyway = "13.13.0"
 greenmail = "2.1.16"
-hypersistence = "3.16.0"
+hypersistence = "3.16.2"
 # jackson: avoid "2.16.1" with spring 3.2.2 (issues with .sonMappingException at JacksonModule.scala:61)
 # Check spring boot dependency table for supported version, e.g. https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html
 jackson =  "2.21.8"
